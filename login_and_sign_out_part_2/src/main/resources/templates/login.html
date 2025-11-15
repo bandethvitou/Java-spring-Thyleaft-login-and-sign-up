@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Login | EduStart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .card {
+            border: none;
+            border-radius: 15px;
+        }
+        .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+        }
+        .btn-primary {
+            background: linear-gradient(45deg, #0d6efd, #0dcaf0);
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 600;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(45deg, #0b5ed7, #0baccc);
+            transform: translateY(-1px);
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}">
+            <i class="bi bi-mortarboard"></i> EduStart
+        </a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" th:href="@{/}">
+                <i class="bi bi-house"></i> Home
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 450px;">
+        <div class="card-body p-4">
+            <h3 class="text-center text-primary mb-4">
+                <i class="bi bi-person-circle me-2"></i>Student Login
+            </h3>
+
+            <!-- Success Messages -->
+            <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <span th:text="${success}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <!-- Error Messages -->
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                <span th:text="${error}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <form th:action="@{/login/student}" method="post" id="loginForm">
+                <!-- In your login form, make sure this field is named "id" -->
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        <i class="bi bi-person-badge me-1"></i>Student ID
+                    </label>
+                    <input type="number" class="form-control" name="id"
+                    placeholder="Enter your student ID number" required
+                    th:value="${param.id}">
+                    <div class="form-text">Enter your unique student ID number (e.g., 1, 2, 3)</div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">
+                        <i class="bi bi-envelope me-1"></i>Student Email
+                    </label>
+                    <input type="email" class="form-control" name="email"
+                           placeholder="Enter your student email" required
+                           th:value="${param.email}">
+                    <div class="form-text">Use your official student email address</div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">
+                        <i class="bi bi-lock me-1"></i>Password
+                    </label>
+                    <input type="password" class="form-control" name="password"
+                           placeholder="Enter your password" required
+                           id="password">
+                    <div class="form-text">
+                        <a href="#!" class="text-decoration-none" onclick="togglePassword()">
+                            <i class="bi bi-eye"></i> Show Password
+                        </a>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100 py-2 mb-3">
+                    <i class="bi bi-box-arrow-in-right me-2"></i> Login to Portal
+                </button>
+            </form>
+
+            <!-- Test Credentials -->
+            <div class="mt-4 p-3 bg-light rounded">
+                <h6 class="text-center mb-2">Try These Credentials:</h6>
+                <div class="small text-center">
+                    <p><strong>Student ID:</strong> Check database for IDs | <strong>Password:</strong> Check database</p>
+                    <p class="text-muted">Visit "Check Database" to see all user IDs and passwords</p>
+                </div>
+            </div>
+
+            <!-- Debug Buttons -->
+            <div class="mt-3 text-center">
+                <details>
+                    <summary class="btn btn-outline-info btn-sm">Debug Options</summary>
+                    <div class="mt-2">
+                        <a th:href="@{/create-test-user}" class="btn btn-success btn-sm me-2">Create Test User</a>
+                        <a th:href="@{/debug-db}" class="btn btn-warning btn-sm" target="_blank">Check Database</a>
+                        <a th:href="@{/check-all-ids}" class="btn btn-primary btn-sm" target="_blank">See All IDs</a>
+                    </div>
+                </details>
+            </div>
+
+            <hr class="my-4">
+
+            <div class="text-center">
+                <p class="text-muted mb-2">New to EduStart?</p>
+                <a th:href="@{/signup}" class="btn btn-outline-primary btn-sm px-4">
+                    <i class="bi bi-person-plus me-1"></i> Create Student Account
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Toggle password visibility
+    function togglePassword() {
+        const passwordInput = document.getElementById('password');
+        const toggleText = event.target;
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            toggleText.innerHTML = '<i class="bi bi-eye-slash"></i> Hide Password';
+        } else {
+            passwordInput.type = 'password';
+            toggleText.innerHTML = '<i class="bi bi-eye"></i> Show Password';
+        }
+    }
+
+    // FIXED: Updated form validation to use correct field names
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        const studentId = document.querySelector('input[name="studentId"]').value;
+        const email = document.querySelector('input[name="email"]').value;
+        const password = document.querySelector('input[name="password"]').value;
+
+        console.log('Form submission - Student ID:', studentId, 'Email:', email, 'Password:', password);
+
+        if (!studentId || !email || !password) {
+            e.preventDefault();
+            alert('Please fill in all required fields.');
+            return false;
+        }
+
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            e.preventDefault();
+            alert('Please enter a valid email address.');
+            return false;
+        }
+
+        // Show loading state
+        const submitBtn = document.querySelector('button[type="submit"]');
+        submitBtn.innerHTML = '<i class="bi bi-arrow-repeat spinner"></i> Logging in...';
+        submitBtn.disabled = true;
+    });
+
+    // Auto-dismiss alerts after 5 seconds
+    document.addEventListener('DOMContentLoaded', function() {
+        const alerts = document.querySelectorAll('.alert');
+        alerts.forEach(function(alert) {
+            setTimeout(function() {
+                const bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            }, 5000);
+        });
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

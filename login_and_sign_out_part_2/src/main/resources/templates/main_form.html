@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Education Products</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .hero-section {
+            background: linear-gradient(120deg, #007bff, #00b4d8);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            transition: 0.3s ease;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+        footer {
+            background-color: #0d6efd;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}"><i class="bi bi-mortarboard"></i> EduStart</a>
+        <div>
+            <a th:href="@{/login}" class="btn btn-outline-light ms-2"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+            <a th:href="@{/signup}" class="btn btn-outline-light ms-2"><i class="bi bi-box-arrow-in-right"></i> Sign Up</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <h1 class="display-5 fw-bold">Empower Your Future with Coding Skills</h1>
+        <p class="lead mt-3">Learn the most popular programming languages with hands-on projects and expert guidance.</p>
+        <a href="#programs" class="btn btn-light btn-lg mt-3">Explore Courses</a>
+    </div>
+</section>
+
+<!-- Programs Section -->
+<div class="container mt-5" id="programs">
+    <h2 class="text-center mb-4">Our Programming Courses</h2>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center">
+                    <i class="bi bi-cup-hot text-primary display-5 mb-3"></i>
+                    <h5 class="card-title fw-bold">Java Programming</h5>
+                    <p class="text-muted">Master object-oriented programming and build enterprise-level applications.</p>
+                    <button class="btn btn-primary w-100 mt-2">Learn More</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center">
+                    <i class="bi bi-microsoft text-success display-5 mb-3"></i>
+                    <h5 class="card-title fw-bold">C# Development</h5>
+                    <p class="text-muted">Learn C# and build modern desktop and web apps using .NET framework. Unit or more that you can carry on.</p>
+                    <button class="btn btn-success w-100 mt-2">Learn More</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center">
+                    <i class="bi bi-cpu text-danger display-5 mb-3"></i>
+                    <h5 class="card-title fw-bold">C++ Fundamentals</h5>
+                    <p class="text-muted">Understand core programming concepts and develop high-performance software.</p>
+                    <button class="btn btn-danger w-100 mt-2">Learn More</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center">
+                    <i class="bi bi-code-slash text-warning display-5 mb-3"></i>
+                    <h5 class="card-title fw-bold">JavaScript for Web</h5>
+                    <p class="text-muted">Create interactive websites and master modern web technologies like React and Node.js.</p>
+                    <button class="btn btn-warning w-100 mt-2 text-white">Learn More</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center">
+                    <i class="bi bi-terminal text-info display-5 mb-3"></i>
+                    <h5 class="card-title fw-bold">Python Programming</h5>
+                    <p class="text-muted">Learn Python for data science, automation, and web development. and you can become AI Developer.</p>
+                    <button class="btn btn-info w-100 mt-2 text-white">Learn More</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center">
+                    <i class="bi bi-globe text-secondary display-5 mb-3"></i>
+                    <h5 class="card-title fw-bold">HTML & CSS Design</h5>
+                    <p class="text-muted">Build beautiful, responsive web pages using HTML5, CSS3, and Bootstrap.</p>
+                    <button class="btn btn-secondary w-100 mt-2">Learn More</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p class="mb-0">&copy; 2025 EduStart. All rights reserved.</p>
+        <small>Developed with ❤️ using Spring Boot & Thymeleaf.</small>
+    </div>
+</footer>
+
+</body>
+</html>
